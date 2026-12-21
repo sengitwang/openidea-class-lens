@@ -1,0 +1,36 @@
+id = "sengitwang.class-lens"
+name = "ClassLens"
+version = "0.1.0"
+description = "Decompile Java .class files without leaving the IDE. Right-click any .class file in the project view and ClassLens opens it in a read-only tab with Java syntax highlighting: package and imports, modifiers, annotations, fields with their constant values, method signatures with the real parameter names, and the full bytecode listing with the exception table. The class file is parsed in-process — no external decompiler, no build step, no language server."
+authors = ["sengitwang"]
+license = "MIT"
+homepage = "https://github.com/sengitwang"
+change-notes = """0.1.0: first release — a Java class file parser (constant pool, declarations, annotations, attributes), a bytecode disassembler for the whole JVM instruction set, and the source view with the bytecode listing."""
+categories = ["tools", "languages"]
+icon = "icon.svg"
+engines.openidea = "^1.24"
+wasm = "dist/plugin.wasm"
+activation = ["on-command:*"]
+
+[capabilities]
+required = ["project.read"]
+optional = []
+
+[[contributes.commands]]
+id = "decompile"
+title = "ClassLens: Decompile Class File"
+category = "ClassLens"
+
+[[contributes.commands]]
+id = "decompile.source"
+title = "ClassLens: Show Class Declarations Only"
+category = "ClassLens"
+
+[[contributes.commands]]
+id = "decompile.strings"
+title = "ClassLens: Show Class With String Constants"
+category = "ClassLens"
+
+[[contributes.menus]]
+menu = "projectView.context"
+command = "decompile"
